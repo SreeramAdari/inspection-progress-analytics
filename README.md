@@ -10,11 +10,13 @@ done so far is.
 
 **Live demo:** https://sreeramadari.github.io/inspection-progress-analytics/
 
-![Checklist items done by group](reports/progress_by_group.png)
+[![Dashboard overview: headline numbers, group status, inspection stages and quality of checked items](images/dashboard-overview.png)](https://sreeramadari.github.io/inspection-progress-analytics/)
 
 ## What the dashboard shows
 
 Switch between IPQC and OQC at the top; every view follows.
+
+![Issues found by group: Fail, Re-work, Blocked and Deferred items per group](images/dashboard-issues.png)
 
 | View | Question it answers |
 |------|--------------------|
@@ -42,7 +44,12 @@ src/
   indicators.py           the metric formulas, for use with pandas
   progress_by_group.py    static chart + Excel workbook in reports/
 reports/              outputs of the scripts
+images/               screenshots used in this README
 ```
+
+`progress_by_group.py` also draws a static version of the progress view:
+
+![Checklist items done by group, IPQC and OQC](reports/progress_by_group.png)
 
 ## Run it
 
