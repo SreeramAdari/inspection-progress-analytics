@@ -8,7 +8,7 @@ done so far is.
 > fictional modular-building factory with two QC stages: **IPQC** (in-process) and **OQC**
 > (outgoing).
 
-**Live demo:** _GitHub Pages link goes here once Pages is turned on (see below)._
+**Live demo:** https://sreeramadari.github.io/inspection-progress-analytics/
 
 ![Checklist items done by group](reports/progress_by_group.png)
 
