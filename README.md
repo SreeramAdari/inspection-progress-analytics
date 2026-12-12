@@ -51,19 +51,65 @@ images/               screenshots used in this README
 
 ![Checklist items done by group, IPQC and OQC](reports/progress_by_group.png)
 
-## Run it
+## Use it yourself
 
-```powershell
+### Option 1: your own copy on GitHub, no install
+
+1. Click **Fork** (top right of this page) to copy the repository to your GitHub account.
+2. In your fork, open **Settings → Pages**. Set *Source* to **Deploy from a branch**, branch `main`, folder `/docs`, and click **Save**.
+3. About a minute later your dashboard is live at `https://<your-user>.github.io/inspection-progress-analytics/`.
+4. To change the data, open a file in `docs/data/` (for example `groups.csv`), click the pencil icon, edit it and click **Commit changes**. The site updates itself about a minute later.
+
+### Option 2: run it on your computer
+
+You need [Git](https://git-scm.com/downloads) and [Python 3.10 or later](https://www.python.org/downloads/).
+
+```bash
+git clone https://github.com/SreeramAdari/inspection-progress-analytics.git
+cd inspection-progress-analytics
+
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1          # macOS/Linux: source .venv/bin/activate
+.\.venv\Scripts\Activate.ps1     # Windows PowerShell
+source .venv/bin/activate        # macOS / Linux
 pip install -r requirements.txt
 
-python src/generate_demo_data.py      # new demo data (use --seed N for another factory)
-python src/progress_by_group.py       # reports/progress_by_group.png and .xlsx
-python -m http.server 8000 --directory docs   # then open http://localhost:8000
+python -m http.server 8000 --directory docs
 ```
 
-The page has to be served over http (not opened as a file) because it loads CSVs.
+Open http://localhost:8000; Ctrl+C stops the server. The page must be served this way: opening `index.html` as a file does not load the data.
+
+### Change the data
+
+**New made-up data.** Each seed gives a different fictional factory:
+
+```bash
+python src/generate_demo_data.py --seed 7 --as-of 2026-12-31
+```
+
+This rewrites `data/demo/` (for the scripts) and `docs/data/` (for the page); refresh the page to see it. To change group names, unit counts or checklist sizes, edit `GROUPS` at the top of `src/generate_demo_data.py`. To change how far each QC stage has got, edit `STARTED_SHARE`.
+
+**Your own data.** Replace the four files in `docs/data/` with your own, keeping the file names and column names (see [Data dictionary](#data-dictionary)):
+
+- `summary.csv`: one row per QC type. The `qc` values (`IPQC`, `OQC`) are the choices in the QC type menu.
+- `groups.csv`: totals per QC type and group. They should add up to the rows in `units.csv`, or the views will disagree.
+- `daily.csv`: one row per QC type and day, with running totals.
+- `units.csv`: one row per unit; `key` must be unique.
+
+When saving from Excel, choose **CSV UTF-8**. Copy the same files to `data/demo/` if you also use the Python scripts.
+
+**Static chart and Excel workbook** in `reports/`:
+
+```bash
+python src/progress_by_group.py
+```
+
+**Publish your change** to your fork, and its Pages site updates:
+
+```bash
+git add -A
+git commit -m "Update data"
+git push
+```
 
 ## Data dictionary
 
@@ -82,12 +128,6 @@ The page has to be served over http (not opened as a file) because it loads CSVs
 - **Unit verdict**: Pass when every item is checked with no Fail, Re-work or Blocked; Fail when fully checked with a Fail; otherwise Todo.
 - **Group status**: Pass if every unit passed, Fail if at least 5% of units failed, In progress if any unit started, else Todo.
 - **Items checked per day** = items done on a day minus the day before.
-
-## Publish the dashboard with GitHub Pages
-
-1. On GitHub: **Settings → Pages**.
-2. *Source*: **Deploy from a branch**; *Branch*: `main`, folder **`/docs`**; **Save**.
-3. After a minute the site is at `https://<your-user>.github.io/inspection-progress-analytics/`.
 
 ## Tech
 
