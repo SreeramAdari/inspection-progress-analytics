@@ -39,6 +39,8 @@ docs/                 the dashboard (static site, served by GitHub Pages)
   index.html          page + a small data layer (d3 v7 from a CDN)
   data/*.csv          demo data the page loads
 data/demo/*.csv       the same demo data, for the Python scripts
+streamlit_app.py      the dashboard as a Streamlit app (reads docs/data/)
+.streamlit/           Streamlit theme
 src/
   generate_demo_data.py   makes the demo data (fixed seed, reproducible)
   indicators.py           the metric formulas, for use with pandas
@@ -77,6 +79,16 @@ python -m http.server 8000 --directory docs
 ```
 
 Open http://localhost:8000; Ctrl+C stops the server. The page must be served this way: opening `index.html` as a file does not load the data.
+
+### Option 3: the Streamlit app
+
+`streamlit_app.py` is the same dashboard as a [Streamlit](https://streamlit.io) app, with extras: a sidebar to **upload your own four CSVs** or **generate new demo data** from any seed, filters and search on the units table, and CSV / Excel downloads.
+
+```bash
+streamlit run streamlit_app.py      # opens http://localhost:8501
+```
+
+To put it online for free: sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub, click **Create app**, pick this repository (or your fork), branch `main`, file `streamlit_app.py`, and **Deploy**. It redeploys by itself on every push. Uploaded files stay in the visitor's browser session and are not saved.
 
 ### Change the data
 
